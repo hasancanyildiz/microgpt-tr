@@ -25,7 +25,6 @@
 - Value gradyan kontrolü geçti: sonuç 15, gradyan 8.
 - MLP kontrolü geçti: 30 logit, olasılık toplamı yaklaşık 1, 3424 parametre.
 - Transformer seed ve KV cache kontrolleri geçti; iki token sonrası cache uzunluğu 2, yeni cache boş.
-- train.py yazıldı; henüz çalıştırılıp doğrulanmadı.
 
 ## Cuma
 
@@ -33,3 +32,4 @@
 - Counting, MLP ve Transformer için val/test değerlendirmesi çalıştı.
 - Sonuçları görmeden önceki val loss tahminim, en düşükten en yükseğe: Transformer 4 başlık Adam, Transformer 4 başlık SGD, Attention 1 başlık, MLP, Counting.
 - Tahmin gerekçem: Adam'ın uyarlamalı güncellemeleri ve Transformer'ın bağlam kullanımı loss'u düşürebilir; Counting yalnızca ardışık token geçişlerini kullanır.
+- train.py tek adımlık MLP/Transformer ve 1000 adımlık deney koşularında çalıştı; eğitim eğrileri runs klasörüne yazıldı.
