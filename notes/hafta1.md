@@ -26,3 +26,10 @@
 - MLP kontrolü geçti: 30 logit, olasılık toplamı yaklaşık 1, 3424 parametre.
 - Transformer seed ve KV cache kontrolleri geçti; iki token sonrası cache uzunluğu 2, yeni cache boş.
 - train.py yazıldı; henüz çalıştırılıp doğrulanmadı.
+
+## Cuma
+
+- eval.py eklendi; loss, isim başına değil tahmin token'ı başına hesaplanıyor.
+- Counting, MLP ve Transformer için val/test değerlendirmesi çalıştı.
+- Sonuçları görmeden önceki val loss tahminim, en düşükten en yükseğe: Transformer 4 başlık Adam, Transformer 4 başlık SGD, Attention 1 başlık, MLP, Counting.
+- Tahmin gerekçem: Adam'ın uyarlamalı güncellemeleri ve Transformer'ın bağlam kullanımı loss'u düşürebilir; Counting yalnızca ardışık token geçişlerini kullanır.
