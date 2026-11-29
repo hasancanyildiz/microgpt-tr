@@ -33,3 +33,13 @@
 - Sonuçları görmeden önceki val loss tahminim, en düşükten en yükseğe: Transformer 4 başlık Adam, Transformer 4 başlık SGD, Attention 1 başlık, MLP, Counting.
 - Tahmin gerekçem: Adam'ın uyarlamalı güncellemeleri ve Transformer'ın bağlam kullanımı loss'u düşürebilir; Counting yalnızca ardışık token geçişlerini kullanır.
 - train.py tek adımlık MLP/Transformer ve 1000 adımlık deney koşularında çalıştı; eğitim eğrileri runs klasörüne yazıldı.
+
+## Cumartesi
+
+- Beş modelin loss tablosu ve sonuç yorumu README'ye eklendi.
+- Google ML Crash Course'taki train, validation ve test ayrımı ile aşırı uyum konuları haftalık rapor için özetlendi.
+- LeetCode 3, Python'da kaydırmalı pencereyle çözüldü. Zaman O(n), ek bellek O(min(n, k)).
+
+## Pazar
+
+- Temiz klonda `python -m microgpt_tr.eval` tek komutla beş modelin tablosunu üretti. Train ve val loss değerlerinin tamamı README ile dört ondalık basamakta eşleşti ve ±0.001 kabul koşulu karşılandı.
