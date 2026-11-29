@@ -43,3 +43,7 @@
 ## Pazar
 
 - Temiz klonda `python -m microgpt_tr.eval` tek komutla beş modelin tablosunu üretti. Train ve val loss değerlerinin tamamı README ile dört ondalık basamakta eşleşti ve ±0.001 kabul koşulu karşılandı.
+- LeetCode 49'u Python'da çözdüm. Anagramları doğrudan gruplamak için her kelimenin sıralanmış harflerini sözlük anahtarı olarak kullandım.
+- İlk fikrim bütün kelime çiftlerini karşılaştırmaktı. Girdi büyüdükçe karşılaştırma sayısının hızla arttığını gördüm.
+- Anagramlarda harflerin kaç kez geçtiğinin de önemli olduğunu öğrendim.
+- Modelleri karşılaştırırken tek bir eğitim adımının loss'u yerine aynı doğrulama kümesindeki token başına ortalama loss'u kullandım.
