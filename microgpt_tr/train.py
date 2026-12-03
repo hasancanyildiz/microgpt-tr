@@ -1,14 +1,18 @@
 """MLP ve Transformer modellerini isim verisiyle eğitir.
-Eğitim ayarlarını, ortak tokenizer'ı ve train isimlerini alır; parametreleri
-günceller ve her adımın loss değerini runs klasöründeki CSV dosyasına yazar.
+
+Eğitim ayarlarını, ortak tokenizer'ı ve train isimlerini alır.
+Parametreleri günceller ve her adımın loss değerini runs klasöründeki CSV'ye yazar.
 """
 
 import csv
-import random
+import logging
 from pathlib import Path
 
 from .mlp import MLP, softmax
 from .model import gpt, init_params, new_cache
+
+
+logger = logging.getLogger(__name__)
 
 
 def train(config, train_names, steps, optimizer, seed):
@@ -22,7 +26,6 @@ def train(config, train_names, steps, optimizer, seed):
 
     tokenizer = config["tokenizer"]
     model_type = config["model_type"]
-    rng = random.Random(seed)
 
     if model_type == "mlp":
         model = MLP(
@@ -91,6 +94,7 @@ def train(config, train_names, steps, optimizer, seed):
             loss.backward()
 
             rate = learning_rate * (1 - step / steps)
+            step_number = step + 1
 
             for index, parameter in enumerate(parameters):
                 gradient = parameter.grad
@@ -107,10 +111,10 @@ def train(config, train_names, steps, optimizer, seed):
                         + (1 - beta2) * gradient ** 2
                     )
                     corrected_m = first_moment[index] / (
-                        1 - beta1 ** (step + 1)
+                        1 - beta1 ** step_number
                     )
                     corrected_v = second_moment[index] / (
-                        1 - beta2 ** (step + 1)
+                        1 - beta2 ** step_number
                     )
                     parameter.data -= rate * corrected_m / (
                         corrected_v ** 0.5 + epsilon
@@ -118,11 +122,14 @@ def train(config, train_names, steps, optimizer, seed):
 
                 parameter.grad = 0.0
 
-            writer.writerow([step + 1, loss.data])
+            writer.writerow([step_number, loss.data])
+
+            if step_number == 1 or step_number % 100 == 0 or step_number == steps:
+                logger.info("Adım %d/%d, loss=%.6f", step_number, steps, loss.data)
 
     return {
-    "params": params,
-    "model_type": model_type,
-    "config": config,
-    "tokenizer": tokenizer,
-}
+        "params": params,
+        "model_type": model_type,
+        "config": config,
+        "tokenizer": tokenizer,
+    }
