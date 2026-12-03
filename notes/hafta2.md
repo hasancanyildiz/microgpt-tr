@@ -13,3 +13,12 @@
 - Aynı seed ile yapılan iki eğitimde ilk adım loss değeri aynı çıktı.
 - Büyük logit testinde maksimum değeri çıkarma işlemi kaldırılınca `OverflowError` oluştu: 1 başarısız, 18 başarılı.
 - İşlem geri eklendikten sonra `python -m pytest -q` sonucu: 19 başarılı test.
+
+
+## Cuma: Komut satırı arayüzü
+
+- `train`, `generate` ve `eval` alt komutları eklendi ve terminalden denendi.
+- Model ayarları ve ağırlıkları JSON'a kaydedildi. Kaydetme ve yükleme testinde aynı isimler için loss değeri değişmedi.
+- `generate` komutu 20 örnek üretti. `eval` komutu, tek adım eğitilen model için 100 doğrulama isminde 3.382220 loss hesapladı.
+- Eğitim başlangıcı, adım loss'u ve modelin kaydedildiği yol `train.log` dosyasına INFO seviyesinde yazıldı.
+- Doğrulama: `python -m pytest -q` sonucu `20 passed`.
