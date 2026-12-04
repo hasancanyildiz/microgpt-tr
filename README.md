@@ -21,3 +21,32 @@ Counting satırındaki 900, 30 × 30 geçiş tablosunun hücre sayısıdır. Ras
 ## Sonuçların Yorumu
 
 En düşük val loss, 2.2476 ile dört başlıklı Transformer’ın Adam koşusunda çıktı. Bu değer, ikinci sıradaki tek başlıklı Attention modelinden yaklaşık 0.0534 daha düşük. Adam’ın birinci olacağına dair tahminim tuttu, ancak tek başlıklı Attention dört başlıklı SGD koşusunu yaklaşık 0.0012 farkla geçti. Ayrıca Counting modeli, MLP’den daha düşük val loss verdi. Beş model de eşit olasılıklı tahmin referansı olan 3.4012’nin altında kaldı. Dört başlıklı Transformer’ın Adam ve SGD koşularında öğrenme oranları da farklı olduğu için aradaki farkı yalnızca optimizer’a bağlayamam.
+
+
+## Modeli terminalden kullanma
+
+Aşağıdaki komutları proje klasöründe, sanal ortam açıkken çalıştır.
+
+### 1. Modeli eğit
+
+Modeli Adam ile 1000 adım eğit. Komut tamamlandığında model `models/adam.json` dosyasına kaydedilir. Eğitim ilerlemesini `train.log` dosyasından takip edebilirsin.
+
+```bash
+python -m microgpt_tr train --steps 1000 --optimizer adam --seed 42 --out models/adam.json
+```
+
+### 2. İsim üret
+
+Bir önceki adımda kaydettiğin modeli yükle ve 20 isim üret.
+
+```bash
+python -m microgpt_tr generate --weights models/adam.json --n 20 --temperature 0.5 --seed 1
+```
+
+### 3. Modeli değerlendir
+
+Aynı modeli 100 doğrulama ismi üzerinde değerlendir. Komut, tahmin edilen token başına ortalama kaybı (`val loss`) gösterir. Bu eğitimde sonuç `2.247558` oldu.
+
+```bash
+python -m microgpt_tr eval --weights models/adam.json --split val
+```

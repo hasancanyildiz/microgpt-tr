@@ -22,3 +22,10 @@
 - `generate` komutu 20 örnek üretti. `eval` komutu, tek adım eğitilen model için 100 doğrulama isminde 3.382220 loss hesapladı.
 - Eğitim başlangıcı, adım loss'u ve modelin kaydedildiği yol `train.log` dosyasına INFO seviyesinde yazıldı.
 - Doğrulama: `python -m pytest -q` sonucu `20 passed`.
+
+
+## Cumartesi: tmux ile eğitim
+
+- Adam ile 1000 adımlık eğitim tmux içinde 47,149 saniyede tamamlandı. İlerlemeyi `train.log` üzerinden takip ettim ve modeli `models/adam.json` dosyasına kaydettim.
+- Model 20 isim üretti. Örnekler: ayray, mela, sera, enis.
+- 100 doğrulama isminde token başına ortalama loss 2.247558 çıktı.
