@@ -85,14 +85,15 @@ class Value:
     def backward(self):
         """Hesaplama grafiğini geriye dolaşıp gradyanları biriktirir."""
         topo = []
-        visited = set()
+        visited = {self}
 
         def build_topo(node):
-            if node not in visited:
-                visited.add(node)
-                for child in node._children:
+            for child in node._children:
+                if child not in visited:
+                    visited.add(child)
                     build_topo(child)
-                topo.append(node)
+
+            topo.append(node)
 
         build_topo(self)
 
