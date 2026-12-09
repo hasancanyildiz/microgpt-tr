@@ -10,3 +10,20 @@
   farkın büyümesini bekliyorum.
 - Ölçüm: İki modelin de aynı ilk 100 eğitim isminde ve aynı 100
   doğrulama isminde token başına ortalama loss'unu karşılaştıracağım.
+
+
+### Deney 1 Sonuçları
+
+| Eğitim adımı | Train loss (ilk 100 isim) | Val loss (100 isim) | Parametre | Süre |
+|---:|---:|---:|---:|---:|
+| 1000 | 2.256270 | 2.247558 | 4288 | 44,905 sn |
+| 5000 | 1.984639 | 2.139195 | 4288 | 4 dk 26,892 sn |
+
+5000 adımda train loss 0.271631, val loss 0.108363 düştü.
+Train ve val loss arasındaki mutlak fark 0.008712'den 0.154556'ya çıktı.
+Hipotezimin iki kısmı da tuttu. Ancak val loss da düştüğü için farkın
+büyümesi tek başına aşırı uyum olduğunu göstermiyor. 5000 adımlık
+koşu yaklaşık 5,9 kat daha uzun sürdü.
+
+Not: Öğrenme oranı toplam adım sayısına göre azaldığı için iki koşuda
+başlangıç oranı aynı olsa da adım başına öğrenme oranı farklı ilerledi.
