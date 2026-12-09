@@ -40,3 +40,20 @@ başlangıç oranı aynı olsa da adım başına öğrenme oranı farklı ilerle
 - Hipotezim: Ek katmanın karakter ilişkilerini öğrenmeye yardımcı
   olacağını ve doğrulama loss'unu düşüreceğini tahmin ediyorum.
   Eğitim süresinin de uzamasını bekliyorum.
+
+
+
+
+### Deney 2 Sonuçları
+
+| Katman | Train loss (ilk 100 isim) | Val loss (100 isim) | Parametre | Süre |
+|---:|---:|---:|---:|---:|
+| 1 | 2.256270 | 2.247558 | 4288 | 44,905 sn |
+| 2 | 2.261145 | 2.257864 | 7360 | 105,316 sn |
+
+İki modeli de 1000 adım, Adam ve seed 42 ile eğittim.
+İki katmanlı modelin parametre sayısı elle hesapladığım 7360 ile eşleşti.
+İkinci katman eklendiğinde train loss 0.004875, val loss 0.010306 arttı.
+Eğitim 60,411 saniye uzadı. Val loss'un düşeceği tahminim bu koşuda
+tutmadı. Fark küçük olduğu için tek seed ile iki katmanın genel olarak
+daha kötü olduğu sonucuna varamam.
