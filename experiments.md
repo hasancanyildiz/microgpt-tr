@@ -27,3 +27,16 @@ koşu yaklaşık 5,9 kat daha uzun sürdü.
 
 Not: Öğrenme oranı toplam adım sayısına göre azaldığı için iki koşuda
 başlangıç oranı aynı olsa da adım başına öğrenme oranı farklı ilerledi.
+
+
+
+## Deney 2 — Katman sayısı: 1 → 2
+
+- Değişen tek model ayarı: `n_layer` 1'den 2'ye çıkacak.
+- Sabit ayarlar: 1000 adım, Adam, 4 başlık, embedding boyutu 16,
+  başlangıç öğrenme oranı 0.01, aynı veri bölmesi ve seed 42.
+- Parametre tahminim: İkinci katman 3072 ağırlık ekler.
+  İki katmanlı modelde 4288 + 3072 = 7360 parametre bekliyorum.
+- Hipotezim: Ek katmanın karakter ilişkilerini öğrenmeye yardımcı
+  olacağını ve doğrulama loss'unu düşüreceğini tahmin ediyorum.
+  Eğitim süresinin de uzamasını bekliyorum.
