@@ -122,3 +122,21 @@ def test_softmax_is_stable_for_large_logits():
         assert math.isfinite(probability.data)
 
     assert probabilities[0].data == pytest.approx(1.0)
+
+
+# İki katmanlı Transformer'ın parametre sayısını doğrular.
+def test_two_layer_parameter_count():
+    config = {
+        "n_embd": 16,
+        "n_head": 4,
+        "n_layer": 2,
+        "block_size": 16,
+    }
+    params = init_params(config, seed=42, vocab_size=30)
+
+    parameter_count = 0
+    for matrix in params.values():
+        for row in matrix:
+            parameter_count += len(row)
+
+    assert parameter_count == 7360

@@ -106,6 +106,9 @@ def main():
     train_parser.add_argument("--optimizer", choices=["sgd", "adam"], default="adam")
     train_parser.add_argument("--seed", type=int, default=42)
     train_parser.add_argument("--out", type=Path, default=Path("models/model.json"))
+    train_parser.add_argument(
+        "--n-layer", type=int, default=1, help="Transformer katman sayısı."
+    )
 
     generate_parser = subcommands.add_parser("generate", help="İsim üret.")
     generate_parser.add_argument("--weights", type=Path, required=True)
@@ -121,6 +124,9 @@ def main():
     args = parser.parse_args()
 
     if args.command == "train":
+        if args.n_layer < 1:
+            train_parser.error("--n-layer en az 1 olmalı.")
+
         logging.basicConfig(
             filename="train.log",
             encoding="utf-8",
@@ -128,10 +134,11 @@ def main():
             format="%(asctime)s %(levelname)s %(message)s",
         )
         logging.info(
-            "Eğitim başladı. Adım=%d, optimizer=%s, seed=%d",
+            "Eğitim başladı. Adım=%d, optimizer=%s, seed=%d, katman=%d",
             args.steps,
             args.optimizer,
             args.seed,
+            args.n_layer,
         )
 
         names = load_names(args.data)
@@ -144,7 +151,7 @@ def main():
             "name": "cli_train",
             "n_embd": 16,
             "n_head": 4,
-            "n_layer": 1,
+            "n_layer": args.n_layer,
             "block_size": 16,
             "learning_rate": 0.01 if args.optimizer == "adam" else 0.1,
             "split_seed": args.seed,
