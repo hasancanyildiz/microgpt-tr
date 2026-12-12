@@ -70,3 +70,21 @@ daha kötü olduğu sonucuna varamam.
   yavaş öğrenmesini ve val loss'un 2.247558'den yüksek çıkmasını bekliyorum.
 - İki modeli aynı ilk 100 eğitim ismi ve aynı 100 doğrulama ismi
   üzerinde karşılaştıracağım.
+
+
+### Deney 3 Sonuçları
+
+| Model seed'i | Başlangıç öğrenme oranı | Train loss (ilk 100 isim) | Val loss (100 isim) | Parametre | Süre |
+|---:|---:|---:|---:|---:|---:|
+| 42 | 0.01 | 2.256270 | 2.247558 | 4288 | 44,905 sn |
+| 42 | 0.003 | 2.299914 | 2.279578 | 4288 | 54,585 sn |
+| 43 | 0.01 | 2.253326 | 2.244697 | 4288 | 48,538 sn |
+| 43 | 0.003 | 2.299367 | 2.286622 | 4288 | 49,042 sn |
+
+Dört koşuda da 1000 adım, Adam, tek katman ve aynı veri bölmesini
+(split seed 42) kullandım. Öğrenme oranını 0.003'e düşürdüğümde
+val loss seed 42'de 0.032020, seed 43'te 0.041925 arttı.
+Öğrenme oranı sabitken seed değişiminin yarattığı val loss farkı
+0.01 için 0.002861, 0.003 için 0.007044 oldu. Bu iki seed'de öğrenme
+oranının etkisi daha büyüktü ve hipotezim desteklendi. Sonucum bu
+model ve 1000 adımlık eğitim ayarlarıyla sınırlı.
