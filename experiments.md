@@ -57,3 +57,16 @@ başlangıç oranı aynı olsa da adım başına öğrenme oranı farklı ilerle
 Eğitim 60,411 saniye uzadı. Val loss'un düşeceği tahminim bu koşuda
 tutmadı. Fark küçük olduğu için tek seed ile iki katmanın genel olarak
 daha kötü olduğu sonucuna varamam.
+
+
+
+## Deney 3 — Başlangıç öğrenme oranı: 0.01 → 0.003
+
+- Bu ayarı seçtim çünkü modelin boyutunu değiştirmeden daha küçük
+  ağırlık güncellemelerinin sonucunu görmek istiyorum.
+- Sabit ayarlar: 1000 adım, Adam, 4 başlık, 1 katman, embedding
+  boyutu 16, aynı veri bölmesi ve seed 42.
+- Hipotezim: Daha düşük öğrenme oranıyla modelin 1000 adımda daha
+  yavaş öğrenmesini ve val loss'un 2.247558'den yüksek çıkmasını bekliyorum.
+- İki modeli aynı ilk 100 eğitim ismi ve aynı 100 doğrulama ismi
+  üzerinde karşılaştıracağım.
