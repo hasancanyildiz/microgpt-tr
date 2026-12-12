@@ -109,6 +109,14 @@ def main():
     train_parser.add_argument(
         "--n-layer", type=int, default=1, help="Transformer katman sayısı."
     )
+    train_parser.add_argument(
+        "--learning-rate", type=float, help="Başlangıç öğrenme oranı."
+    )
+    train_parser.add_argument(
+        "--split-seed",
+        type=int,
+        help="Veri bölme seed'i. Verilmezse --seed değeri kullanılır.",
+    )
 
     generate_parser = subcommands.add_parser("generate", help="İsim üret.")
     generate_parser.add_argument("--weights", type=Path, required=True)
@@ -127,6 +135,15 @@ def main():
         if args.n_layer < 1:
             train_parser.error("--n-layer en az 1 olmalı.")
 
+        learning_rate = args.learning_rate
+        if learning_rate is None:
+            learning_rate = 0.01 if args.optimizer == "adam" else 0.1
+
+        if not math.isfinite(learning_rate) or learning_rate <= 0:
+            train_parser.error("--learning-rate pozitif ve sonlu olmalı.")
+
+        split_seed = args.seed if args.split_seed is None else args.split_seed
+
         logging.basicConfig(
             filename="train.log",
             encoding="utf-8",
@@ -134,15 +151,18 @@ def main():
             format="%(asctime)s %(levelname)s %(message)s",
         )
         logging.info(
-            "Eğitim başladı. Adım=%d, optimizer=%s, seed=%d, katman=%d",
+            "Eğitim başladı. Adım=%d, optimizer=%s, seed=%d, katman=%d, "
+            "öğrenme oranı=%g, veri bölme seed'i=%d",
             args.steps,
             args.optimizer,
             args.seed,
             args.n_layer,
+            learning_rate,
+            split_seed,
         )
 
         names = load_names(args.data)
-        train_names, _, _ = split_names(names, seed=args.seed)
+        train_names, _, _ = split_names(names, seed=split_seed)
 
         tokenizer = Tokenizer(names)
         config = {
@@ -153,8 +173,8 @@ def main():
             "n_head": 4,
             "n_layer": args.n_layer,
             "block_size": 16,
-            "learning_rate": 0.01 if args.optimizer == "adam" else 0.1,
-            "split_seed": args.seed,
+            "learning_rate": learning_rate,
+            "split_seed": split_seed,
         }
 
         model = train(config, train_names, args.steps, args.optimizer, args.seed)
