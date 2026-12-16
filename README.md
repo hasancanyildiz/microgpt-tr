@@ -1,4 +1,6 @@
 # microgpt-tr
+[![CI](https://github.com/hasancanyildiz/microgpt-tr/actions/workflows/ci.yml/badge.svg?branch=ay4-paketleme)](https://github.com/hasancanyildiz/microgpt-tr/actions/workflows/ci.yml?query=branch%3Aay4-paketleme)
+
 Karpathy'nin microGPT'sini adım adım öğrenip Türkçe isimlerle eğitiyorum.
 Kaynak: microgpt.jtauber.com
 Veri: Sevan Nişanyan, Nişanyan Adlar (nisanyanadlar.com)

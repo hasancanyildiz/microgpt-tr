@@ -19,3 +19,21 @@
   24 test geçti.
 - PowerShell'de `curl` komutu `Invoke-WebRequest` açtı. İstekleri
   `curl.exe` ile gönderince beklediğim HTTP durum kodlarını gördüm.
+
+
+## Çarşamba–Perşembe — GitHub Actions ve CI
+
+- `.github/workflows/ci.yml` dosyasını ekledim. GitHub Actions,
+  her push ve pull request'te projeyi Python 3.11 ile kurup
+  `python -m pytest -q` çalıştırıyor.
+- `ay4-paketleme` dalındaki ilk CI çalışması başarılı oldu.
+- Deneme PR'ında `/health` testinin beklediği durum kodunu
+  geçici olarak 200'den 201'e değiştirdim. API 200 döndürdüğü
+  için `8c71289` commit'inde test başarısız oldu.
+- `b5aa505` commit'iyle beklentiyi yeniden 200 yaptım.
+  Aynı PR'da hem push hem pull request kontrolleri geçti.
+- Kırmızı ve yeşil sonuçları rapor için kaydettim. README'ye
+  `ay4-paketleme` dalının CI durumunu gösteren rozeti ekledim.
+
+[İlk başarılı CI çalışması](https://github.com/hasancanyildiz/microgpt-tr/actions/runs/49815424808)
+[Kırmızı ve yeşil sonuçların görüldüğü PR #1](https://github.com/hasancanyildiz/microgpt-tr/pull/1)
