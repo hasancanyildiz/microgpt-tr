@@ -37,3 +37,28 @@
 
 [İlk başarılı CI çalışması](https://github.com/hasancanyildiz/microgpt-tr/actions/runs/49815424808)
 [Kırmızı ve yeşil sonuçların görüldüğü PR #1](https://github.com/hasancanyildiz/microgpt-tr/pull/1)
+
+## Cuma — İsimlerin yenilik ölçümü ve README
+
+- Adam modeliyle seed 42 kullanarak 200 isim ürettim. Sıcaklık
+  0.5 ve 1.0 için 100'er çıktı aldım.
+- Sıcaklık 0.5'te 6 çıktı eğitim listesinde vardı. Grup içinde
+  3 tekrar saydım. Ortalama uzunluk 4,63 karakterdi.
+- Sıcaklık 1.0'da eğitim listesiyle eşleşme ve grup içi tekrar
+  görmedim. Ortalama uzunluk 5,17 karakterdi.
+- 896 eğitim isminin ortalaması 5,69 karakterdi. Bu örneklemde
+  sıcaklık 1.0 daha çeşitli ve ortalama uzunluğu eğitim isimlerine
+  daha yakın çıktılar verdi.
+- Ölçüm tablosunu README'ye ekledim. Kurulum, eğitim, isim üretme,
+  değerlendirme ve API kullanımı bölümlerini tamamladım. Val
+  tablosunu, deney özetini, proje yapısını ve sınırlamaları ekledim.
+
+  ### Docker denemesi
+
+- `docker build -t microgpt-tr .` komutuyla API imajını oluşturdum.
+- Eğitilmiş `models/adam.json` dosyasını konteynere salt okunur olarak
+  bağladım. Bilgisayarımdaki 8000 portu dolu olduğu için konteynerin
+  8000 portunu bilgisayarımdaki 8001 portuna bağladım.
+- `curl.exe` ile iki uç noktanın da `200 OK` döndürdüğünü doğruladım.
+  `/health` yanıtı `{"status":"ok"}`, `/generate` yanıtı
+  `["mala","mokel","galin"]` oldu.
