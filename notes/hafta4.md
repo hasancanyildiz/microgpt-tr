@@ -62,3 +62,48 @@
 - `curl.exe` ile iki uç noktanın da `200 OK` döndürdüğünü doğruladım.
   `/health` yanıtı `{"status":"ok"}`, `/generate` yanıtı
   `["mala","mokel","galin"]` oldu.
+
+
+
+
+  ## Cumartesi — Demo hazırlığı
+
+### 10 dakikalık anlatım planı
+
+| Süre | Göstereceğim ve anlatacağım |
+| --- | --- |
+| 0:00–1:00 | README'yi, `microgpt_tr/` ve `tests/` klasörlerini gösterip projenin ne yaptığını anlatacağım. |
+| 1:00–3:00 | Hafta 1 val loss tablosunu açacağım. Aynı doğrulama kümesinde dört başlıklı Transformer'ın Adam ile 2.2476 val loss verdiğini göstereceğim. |
+| 3:00–6:00 | Deney 1'i anlatacağım. Eğitim 1000 adımdan 5000 adıma çıkınca val loss 2.247558'den 2.139195'e düştü. Eğitim yaklaşık 5,9 kat uzun sürdü. |
+| 6:00–8:00 | `/docs` ekranından `/health` isteğini göndereceğim. Sonra `/generate` ile üç isim üreteceğim ve `n=500` isteğinin `422` döndürdüğünü göstereceğim. |
+| 8:00–10:00 | En zayıf yanım, model sonuçlarının farklı seed'lerde ne kadar değiştiğini sınırlı ölçmemdi. Öğrenme oranını iki seed'de denedim. Bir sonraki çalışmada veri bölmesini sabit tutup diğer deneyleri de birden fazla seed ile tekrarlayacağım. |
+
+
+
+
+### Demoda cevaplayacağım üç teknik soru
+
+**1. `backward()` neden topolojik sıra kullanır?**
+
+Bir değer birden fazla işlemde kullanılabilir. Örneğin `y = x * x + x`
+ifadesinde `x`, hem çarpma hem toplama üzerinden gradyan alır.
+`build_topo()` işlemleri bağımlılıklarına göre sıralar. `backward()`
+bu sırayı tersten dolaşır. Böylece her düğüm, kendisine gelen tüm
+gradyan katkıları toplandıktan sonra gradyanını geriye aktarır.
+
+**2. KV cache neden gerekli?**
+
+Model her yeni karakteri üretirken önceki karakterlerin `key` ve
+`value` vektörlerine ihtiyaç duyar. KV cache bu vektörleri saklar.
+Böylece önceki karakterler için aynı hesapları tekrar yapmak yerine
+hazır vektörleri kullanır ve yeni karakterin vektörlerini cache'e ekler.
+Her yeni isim boş bir cache ile başlar.
+
+**3. Train loss ile val loss arasındaki fark neyi gösterir?**
+
+Train loss, modelin eğitim isimlerindeki kaybıdır. Val loss,
+eğitimde görmediği doğrulama isimlerindeki kaybıdır. Train loss
+düşerken val loss yükselirse bu aşırı uyuma işaret edebilir.
+Benim 5000 adımlık deneyimde iki loss da düştü. Eğitim loss'u daha
+fazla düştüğü için aradaki fark büyüdü. Bu yüzden farkın yanı sıra
+iki değerin hangi yönde değiştiğine de baktım.
